@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Elhadi Soussi — Mechanical Engineer</title>
+
+  <!-- Google Fonts: Instrument Serif + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Instrument Serif'", 'serif'],
+            body:    ["'Inter'", 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --background:        201 100% 13%;
+      --foreground:        0 0% 100%;
+      --muted-foreground:  240 4% 66%;
+      --primary:           0 0% 100%;
+      --primary-foreground:0 0% 4%;
+      --secondary:         0 0% 10%;
+      --muted:             0 0% 10%;
+      --accent:            0 0% 10%;
+      --border:            0 0% 18%;
+      --input:             0 0% 18%;
+      --font-display: 'Instrument Serif', serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; }
+    body  {
+      font-family: var(--font-body);
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      overflow-x: hidden;
+    }
+
+    /* ── Liquid Glass ── */
+    .liquid-glass {
+      background: rgba(255,255,255,0.01);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: none;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(180deg,
+        rgba(255,255,255,0.45) 0%,  rgba(255,255,255,0.15) 20%,
+        rgba(255,255,255,0)    40%, rgba(255,255,255,0)    60%,
+        rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* ── Animations ── */
+    @keyframes fade-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-rise          { animation: fade-rise 0.8s ease-out       both; }
+    .animate-fade-rise-delay    { animation: fade-rise 0.8s ease-out 0.2s  both; }
+    .animate-fade-rise-delay-2  { animation: fade-rise 0.8s ease-out 0.4s  both; }
+
+    /* ── Glass card ── */
+    .glass-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+    }
+
+    /* ── Section headings ── */
+    .section-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: hsl(var(--foreground));
+    }
+    .muted-word { color: hsl(var(--muted-foreground)); }
+
+    /* ── Timeline ── */
+    .timeline-dot-active { background: hsl(var(--foreground)); border: 2px solid hsl(var(--muted-foreground)); }
+    .timeline-dot        { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.25); }
+
+    /* ── Hover scale ── */
+    .hover-scale { transition: transform 0.2s ease; }
+    .hover-scale:hover { transform: scale(1.03); }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar        { width: 4px; }
+    ::-webkit-scrollbar-track  { background: hsl(var(--background)); }
+    ::-webkit-scrollbar-thumb  { background: rgba(255,255,255,0.14); border-radius: 2px; }
+
+    /* ── Skill pill ── */
+    .skill-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 20px 24px; border-radius: 16px; cursor: default;
+    }
+
+    /* ── Scroll-reveal (JS adds these) ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease-out, transform 0.65s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ HERO ═══════════════════════════════════════════ -->
+<section id="home" class="relative" style="height: 100vh; overflow: hidden;">
+
+  <!-- Video Background -->
+  <video autoplay loop muted playsinline
+    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Navigation -->
+  <nav class="relative z-10">
+    <div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding:24px 32px; max-width:80rem; margin:0 auto;">
+
+      <!-- Logo -->
+      <span style="font-family:'Instrument Serif',serif; font-size:1.875rem; letter-spacing:-0.025em; color:hsl(var(--foreground));">
+        Soussi<sup style="font-size:0.75rem;">®</sup>
+      </span>
+
+      <!-- Nav Links — hidden on mobile -->
+      <div id="nav-links" style="display:none; align-items:center;">
+        <a href="#home"       class="nav-link active-link" style="font-size:.875rem; text-decoration:none; margin:0 14px; transition:color .2s; color:hsl(var(--foreground));">Home</a>
+        <a href="#about"      class="nav-link" style="font-size:.875rem; text-decoration:none; margin:0 14px; transition:color .2s; color:hsl(var(--muted-foreground));">About</a>
+        <a href="#experience" class="nav-link" style="font-size:.875rem; text-decoration:none; margin:0 14px; transition:color .2s; color:hsl(var(--muted-foreground));">Experience</a>
+        <a href="#skills"     class="nav-link" style="font-size:.875rem; text-decoration:none; margin:0 14px; transition:color .2s; color:hsl(var(--muted-foreground));">Skills</a>
+        <a href="#contact"    class="nav-link" style="font-size:.875rem; text-decoration:none; margin:0 14px; transition:color .2s; color:hsl(var(--muted-foreground));">Contact</a>
+      </div>
+
+      <!-- CTA button -->
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+        class="liquid-glass hover-scale"
+        style="border-radius:9999px; padding:10px 24px; font-size:.875rem; color:hsl(var(--foreground)); cursor:pointer; background:none; font-family:var(--font-body); border:none;">
+        Reach Out
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Content -->
+  <div style="position:relative; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:90px 24px 160px; min-height:calc(100vh - 100px);">
+
+    <h1 class="animate-fade-rise"
+      style="font-family:'Instrument Serif',serif; font-size:clamp(2.8rem,8.5vw,6.5rem); font-weight:400; line-height:0.95; letter-spacing:-2.46px; max-width:80rem; color:hsl(var(--foreground));">
+      Engineering the future,<br>
+      <em class="not-italic" style="color:hsl(var(--muted-foreground));">one project</em><br>
+      <em class="not-italic" style="color:hsl(var(--muted-foreground));">at a time.</em>
+    </h1>
+
+    <p class="animate-fade-rise-delay"
+      style="color:hsl(var(--muted-foreground)); font-size:clamp(1rem,2vw,1.125rem); max-width:42rem; margin-top:32px; line-height:1.75; font-family:'Inter',sans-serif; font-weight:400;">
+      Mechanical Engineer with expertise in Power Generation, Renewable Energy, and Cost Management.
+      Over a decade of precision, cross-functional leadership, and measurable impact.
+    </p>
+
+    <button onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})"
+      class="liquid-glass hover-scale animate-fade-rise-delay-2"
+      style="border-radius:9999px; padding:20px 56px; font-size:1rem; color:hsl(var(--foreground)); cursor:pointer; background:none; margin-top:48px; font-family:var(--font-body); border:none;">
+      View My Work
+    </button>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ ABOUT ══════════════════════════════════════════ -->
+<section id="about" style="background:hsl(var(--background)); padding:100px 24px;">
+  <div style="max-width:80rem; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;">
+
+    <!-- Left -->
+    <div class="reveal">
+      <p class="section-eyebrow">About</p>
+      <h2 class="section-title" style="margin-bottom:24px;">
+        Precision meets <em class="not-italic muted-word">purpose.</em>
+      </h2>
+      <p style="color:hsl(var(--muted-foreground)); line-height:1.85; font-size:.975rem; margin-bottom:18px;">
+        I'm a teamwork-oriented Professional Mechanical Engineer with expertise across utility, chemical, multi-engineering, and power generation sectors. Holding both a Bachelor's and Master's degree in Mechanical Engineering, I bring deep technical fluency to every project I lead.
+      </p>
+      <p style="color:hsl(var(--muted-foreground)); line-height:1.85; font-size:.975rem;">
+        My strength lies in guiding cross-functional teams, facilitating stakeholder communication, and ensuring precision — from managing hundreds of renewable energy cost portfolios to optimizing large-scale power systems.
+      </p>
+
+      <!-- Stats row -->
+      <div style="display:flex; gap:40px; margin-top:40px; flex-wrap:wrap;">
+        <div>
+          <div style="font-family:'Instrument Serif',serif; font-size:2.5rem; color:hsl(var(--foreground)); letter-spacing:-0.04em;">10+</div>
+          <div style="font-size:.72rem; color:hsl(var(--muted-foreground)); text-transform:uppercase; letter-spacing:.1em; margin-top:2px;">Years Experience</div>
+        </div>
+        <div>
+          <div style="font-family:'Instrument Serif',serif; font-size:2.5rem; color:hsl(var(--foreground)); letter-spacing:-0.04em;">100s</div>
+          <div style="font-size:.72rem; color:hsl(var(--muted-foreground)); text-transform:uppercase; letter-spacing:.1em; margin-top:2px;">Projects Managed</div>
+        </div>
+        <div>
+          <div style="font-family:'Instrument Serif',serif; font-size:2.5rem; color:hsl(var(--foreground)); letter-spacing:-0.04em;">16%</div>
+          <div style="font-size:.72rem; color:hsl(var(--muted-foreground)); text-transform:uppercase; letter-spacing:.1em; margin-top:2px;">Cost Reduction</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right — contact card -->
+    <div class="glass-card reveal" style="padding:40px; transition-delay:.15s;">
+      <p class="section-eyebrow">Get in Touch</p>
+      <div style="display:flex; flex-direction:column; gap:18px; margin-top:8px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="font-size:1.1rem; width:26px; text-align:center;">📍</span>
+          <span style="color:hsl(var(--foreground)); font-size:.95rem;">Jersey City, NJ 07304</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="font-size:1.1rem; width:26px; text-align:center;">📞</span>
+          <a href="tel:4079243491" style="color:hsl(var(--foreground)); text-decoration:none; font-size:.95rem; transition:color .2s;" onmouseover="this.style.color='hsl(var(--muted-foreground))'" onmouseout="this.style.color='hsl(var(--foreground))'">
+            (407) 924-3491
+          </a>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="font-size:1.1rem; width:26px; text-align:center;">✉️</span>
+          <a href="mailto:hadi.soussi@gmail.com" style="color:hsl(var(--foreground)); text-decoration:none; font-size:.95rem; transition:color .2s;" onmouseover="this.style.color='hsl(var(--muted-foreground))'" onmouseout="this.style.color='hsl(var(--foreground))'">
+            hadi.soussi@gmail.com
+          </a>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="font-size:1.1rem; width:26px; text-align:center;">🔗</span>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" style="color:hsl(var(--foreground)); text-decoration:none; font-size:.95rem; transition:color .2s;" onmouseover="this.style.color='hsl(var(--muted-foreground))'" onmouseout="this.style.color='hsl(var(--foreground))'">
+            LinkedIn Profile
+          </a>
+        </div>
+        <div style="height:1px; background:rgba(255,255,255,0.07); margin:4px 0;"></div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="font-size:1.1rem; width:26px; text-align:center;">🇺🇸</span>
+          <span style="color:hsl(var(--muted-foreground)); font-size:.875rem;">US Citizen · US Driver's License</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ EXPERIENCE ════════════════════════════════════ -->
+<section id="experience" style="background:hsl(201,100%,10%); padding:100px 24px;">
+  <div style="max-width:80rem; margin:0 auto;">
+
+    <div style="text-align:center; margin-bottom:72px;">
+      <p class="section-eyebrow">Career</p>
+      <h2 class="section-title">
+        Professional <em class="not-italic muted-word">Experience</em>
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div style="position:relative; padding-left:44px; max-width:860px; margin:0 auto;">
+      <!-- Vertical line -->
+      <div style="position:absolute; left:3px; top:10px; bottom:10px; width:1px; background:linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(255,255,255,0.04));"></div>
+
+      <!-- ── PSEG ── -->
+      <div class="reveal" style="position:relative; margin-bottom:52px;">
+        <div class="timeline-dot-active" style="position:absolute; left:-41px; top:8px; width:10px; height:10px; border-radius:50%;"></div>
+        <div class="glass-card" style="padding:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <div>
+              <h3 style="font-family:'Instrument Serif',serif; font-size:1.35rem; color:hsl(var(--foreground)); letter-spacing:-0.02em;">Cost Engineer — Power Asset Management</h3>
+              <p style="color:hsl(var(--muted-foreground)); font-size:.875rem; margin-top:3px;">PSEG · New York &nbsp;·&nbsp; Contract</p>
+            </div>
+            <span style="font-size:.75rem; color:hsl(var(--muted-foreground)); white-space:nowrap; padding:4px 14px; border:1px solid rgba(255,255,255,0.1); border-radius:9999px;">02/2021 — 02/2024</span>
+          </div>
+          <ul style="margin-top:18px; display:flex; flex-direction:column; gap:11px; list-style:none;">
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Managed cost estimates, budgets, and variances for hundreds of commercial renewable energy projects, driving measurable cost reductions.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Utilized SAP cost reports and Salesforce to prepare, maintain, and submit detailed monthly variance analyses and forecasts for upper management.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Created and maintained Project WBS, CWIP, Reclass, Work Orders, and Notifications to ensure deliverables met quality standards and timelines.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Implemented weekly tracking and reporting systems for real-time project cost visibility at the senior management level.</li>
+          </ul>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">SAP</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">Salesforce</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">WBS</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">Renewable Energy</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">Cost Engineering</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SNF ── -->
+      <div class="reveal" style="position:relative; margin-bottom:52px; transition-delay:.1s;">
+        <div class="timeline-dot" style="position:absolute; left:-41px; top:8px; width:10px; height:10px; border-radius:50%;"></div>
+        <div class="glass-card" style="padding:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <div>
+              <h3 style="font-family:'Instrument Serif',serif; font-size:1.35rem; color:hsl(var(--foreground)); letter-spacing:-0.02em;">Project Engineer</h3>
+              <p style="color:hsl(var(--muted-foreground)); font-size:.875rem; margin-top:3px;">SNF · Georgia &nbsp;·&nbsp; Contract</p>
+            </div>
+            <span style="font-size:.75rem; color:hsl(var(--muted-foreground)); white-space:nowrap; padding:4px 14px; border:1px solid rgba(255,255,255,0.1); border-radius:9999px;">05/2018 — 01/2020</span>
+          </div>
+          <ul style="margin-top:18px; display:flex; flex-direction:column; gap:11px; list-style:none;">
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Managed project documentation across the full lifecycle — BOMs, cost analysis, and equipment specifications — resulting in optimized resource allocation.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Collaborated with Sales and Project Management to develop accurate estimates, achieving a <strong style="color:hsl(var(--foreground));">4.5% improvement</strong> in cost accuracy.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Reviewed and created datasheets, P&amp;IDs, and General Arrangement documents before customer delivery — zero documentation errors.</li>
+          </ul>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">BOMs</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">P&amp;IDs</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">Cost Analysis</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">Chemical Engineering</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Mitsubishi Hitachi ── -->
+      <div class="reveal" style="position:relative; margin-bottom:52px; transition-delay:.2s;">
+        <div class="timeline-dot" style="position:absolute; left:-41px; top:8px; width:10px; height:10px; border-radius:50%;"></div>
+        <div class="glass-card" style="padding:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <div>
+              <h3 style="font-family:'Instrument Serif',serif; font-size:1.35rem; color:hsl(var(--foreground)); letter-spacing:-0.02em;">Project Engineer / Mechanical Engineer</h3>
+              <p style="color:hsl(var(--muted-foreground)); font-size:.875rem; margin-top:3px;">Mitsubishi Hitachi Power Systems Americas · Florida &nbsp;·&nbsp; Contract</p>
+            </div>
+            <span style="font-size:.75rem; color:hsl(var(--muted-foreground)); white-space:nowrap; padding:4px 14px; border:1px solid rgba(255,255,255,0.1); border-radius:9999px;">09/2014 — 07/2017</span>
+          </div>
+          <ul style="margin-top:18px; display:flex; flex-direction:column; gap:11px; list-style:none;">
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Reduced material and labor costs by <strong style="color:hsl(var(--foreground));">16%</strong> through strategic purchase specifications and competitive supplier sourcing.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Delivered comprehensive technical support to vendors, field personnel, and clients — efficient issue resolution and enhanced customer satisfaction.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Reviewed foundation drawings, general arrangement, electrical drawings, and 3D models via SharePoint with suppliers and cross-departmental teams.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Documented lessons learned to continuously improve project performance and institutional knowledge.</li>
+          </ul>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">Power Generation</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">3D Modeling</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">SharePoint</span>
+            <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); padding:3px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:9999px;">Procurement</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Siemens ── -->
+      <div class="reveal" style="position:relative; margin-bottom:52px; transition-delay:.25s;">
+        <div class="timeline-dot" style="position:absolute; left:-41px; top:8px; width:10px; height:10px; border-radius:50%;"></div>
+        <div class="glass-card" style="padding:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <div>
+              <h3 style="font-family:'Instrument Serif',serif; font-size:1.35rem; color:hsl(var(--foreground)); letter-spacing:-0.02em;">Operation &amp; Maintenance Engineer (Intern)</h3>
+              <p style="color:hsl(var(--muted-foreground)); font-size:.875rem; margin-top:3px;">Siemens · Algeria</p>
+            </div>
+            <span style="font-size:.75rem; color:hsl(var(--muted-foreground)); white-space:nowrap; padding:4px 14px; border:1px solid rgba(255,255,255,0.1); border-radius:9999px;">06/2013 — 08/2013</span>
+          </div>
+          <ul style="margin-top:18px; display:flex; flex-direction:column; gap:11px; list-style:none;">
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Assisted engineers in managing daily power plant operations and coordinating team efforts for plant efficiency.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Facilitated creation of work permits and requisitions, streamlining the operations workflow.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ── SNC-Lavalin ── -->
+      <div class="reveal" style="position:relative; transition-delay:.3s;">
+        <div class="timeline-dot" style="position:absolute; left:-41px; top:8px; width:10px; height:10px; border-radius:50%;"></div>
+        <div class="glass-card" style="padding:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <div>
+              <h3 style="font-family:'Instrument Serif',serif; font-size:1.35rem; color:hsl(var(--foreground)); letter-spacing:-0.02em;">Mechanical Planning &amp; Maintenance Prevention</h3>
+              <p style="color:hsl(var(--muted-foreground)); font-size:.875rem; margin-top:3px;">SNC-Lavalin Construction · Algeria</p>
+            </div>
+            <span style="font-size:.75rem; color:hsl(var(--muted-foreground)); white-space:nowrap; padding:4px 14px; border:1px solid rgba(255,255,255,0.1); border-radius:9999px;">07/2008 — 09/2010</span>
+          </div>
+          <ul style="margin-top:18px; display:flex; flex-direction:column; gap:11px; list-style:none;">
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Developed metrics to track and calculate maintenance costs per equipment, presenting data in monthly management meetings.</li>
+            <li style="display:flex; gap:12px; color:hsl(var(--muted-foreground)); font-size:.885rem; line-height:1.65;"><span style="color:hsl(var(--foreground)); flex-shrink:0; margin-top:1px;">—</span>Coordinated daily tasks for 25 mechanical and welding technicians, prioritizing safety protocols and work quality.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /timeline -->
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ SKILLS ═══════════════════════════════════════ -->
+<section id="skills" style="background:hsl(var(--background)); padding:100px 24px;">
+  <div style="max-width:80rem; margin:0 auto;">
+
+    <div style="text-align:center; margin-bottom:64px;">
+      <p class="section-eyebrow">Expertise</p>
+      <h2 class="section-title">
+        Skills &amp; <em class="not-italic muted-word">Capabilities</em>
+      </h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; max-width:900px; margin:0 auto;">
+
+      <div class="glass-card hover-scale reveal skill-pill" style="transition-delay:.05s;">
+        <span style="font-size:1.4rem;">📐</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif; font-size:1.05rem; color:hsl(var(--foreground)); margin-bottom:4px;">Engineering Drawings</h3>
+          <p style="font-size:.82rem; color:hsl(var(--muted-foreground)); line-height:1.55;">P&amp;IDs, GA Design, Foundation, Electrical, 3D Modeling</p>
+        </div>
+      </div>
+
+      <div class="glass-card hover-scale reveal skill-pill" style="transition-delay:.1s;">
+        <span style="font-size:1.4rem;">💰</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif; font-size:1.05rem; color:hsl(var(--foreground)); margin-bottom:4px;">Cost Engineering</h3>
+          <p style="font-size:.82rem; color:hsl(var(--muted-foreground)); line-height:1.55;">SAP, Salesforce, WBS, CWIP, Variance Analysis, Forecasting</p>
+        </div>
+      </div>
+
+      <div class="glass-card hover-scale reveal skill-pill" style="transition-delay:.15s;">
+        <span style="font-size:1.4rem;">🗂️</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif; font-size:1.05rem; color:hsl(var(--foreground)); margin-bottom:4px;">Project Management</h3>
+          <p style="font-size:.82rem; color:hsl(var(--muted-foreground)); line-height:1.55;">Full lifecycle, BOMs, scheduling, SharePoint, stakeholder reporting</p>
+        </div>
+      </div>
+
+      <div class="glass-card hover-scale reveal skill-pill" style="transition-delay:.2s;">
+        <span style="font-size:1.4rem;">🧠</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif; font-size:1.05rem; color:hsl(var(--foreground)); margin-bottom:4px;">Problem Solving</h3>
+          <p style="font-size:.82rem; color:hsl(var(--muted-foreground)); line-height:1.55;">TRIZ Methodology, Lean Six Sigma (Yellow Belt), Critical Thinking</p>
+        </div>
+      </div>
+
+      <div class="glass-card hover-scale reveal skill-pill" style="transition-delay:.25s;">
+        <span style="font-size:1.4rem;">💻</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif; font-size:1.05rem; color:hsl(var(--foreground)); margin-bottom:4px;">Software &amp; Tools</h3>
+          <p style="font-size:.82rem; color:hsl(var(--muted-foreground)); line-height:1.55;">MS Office Suite, SAP, Salesforce, SharePoint</p>
+        </div>
+      </div>
+
+      <div class="glass-card hover-scale reveal skill-pill" style="transition-delay:.3s;">
+        <span style="font-size:1.4rem;">🤝</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif; font-size:1.05rem; color:hsl(var(--foreground)); margin-bottom:4px;">Leadership</h3>
+          <p style="font-size:.82rem; color:hsl(var(--muted-foreground)); line-height:1.55;">Cross-functional teams, negotiation, written &amp; verbal communication</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ EDUCATION ════════════════════════════════════ -->
+<section id="education" style="background:hsl(201,100%,10%); padding:100px 24px;">
+  <div style="max-width:80rem; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:64px;">
+
+    <!-- Education -->
+    <div class="reveal">
+      <p class="section-eyebrow">Education</p>
+      <h2 class="section-title" style="margin-bottom:36px;">
+        Academic <em class="not-italic muted-word">Foundation</em>
+      </h2>
+
+      <div class="glass-card" style="padding:30px; margin-bottom:18px;">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <span style="font-size:1.4rem; flex-shrink:0; margin-top:2px;">🎓</span>
+          <div>
+            <h3 style="font-family:'Instrument Serif',serif; font-size:1.2rem; color:hsl(var(--foreground));">M.S. Mechanical Engineering</h3>
+            <p style="color:hsl(var(--muted-foreground)); font-size:.875rem; margin-top:4px;">University of Central Florida · Orlando, FL</p>
+            <p style="color:hsl(var(--muted-foreground)); font-size:.8rem; margin-top:2px;">Graduated May 2014</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding:30px;">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <span style="font-size:1.4rem; flex-shrink:0; margin-top:2px;">📚</span>
+          <div>
+            <h3 style="font-family:'Instrument Serif',serif; font-size:1.2rem; color:hsl(var(--foreground));">B.S. Mechanical Engineering</h3>
+            <p style="color:hsl(var(--muted-foreground)); font-size:.875rem; margin-top:4px;">Advanced degree in Mechanical Engineering</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="reveal" style="transition-delay:.15s;">
+      <p class="section-eyebrow">Certifications</p>
+      <h2 class="section-title" style="margin-bottom:36px;">
+        Professional <em class="not-italic muted-word">Development</em>
+      </h2>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+
+        <div class="glass-card" style="padding:22px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:1.25rem;">🏅</span>
+            <div>
+              <p style="color:hsl(var(--foreground)); font-size:.9rem; font-weight:500;">Yellow Belt — Lean Six Sigma</p>
+              <p style="color:hsl(var(--muted-foreground)); font-size:.78rem; margin-top:2px;">University of Central Florida</p>
+            </div>
+          </div>
+          <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); white-space:nowrap;">Dec 2016</span>
+        </div>
+
+        <div class="glass-card" style="padding:22px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:1.25rem;">🎯</span>
+            <div>
+              <p style="color:hsl(var(--foreground)); font-size:.9rem; font-weight:500;">Successful Negotiation</p>
+              <p style="color:hsl(var(--muted-foreground)); font-size:.78rem; margin-top:2px;">Essential Strategies &amp; Skills · Coursera</p>
+            </div>
+          </div>
+          <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); white-space:nowrap;">Oct 2020</span>
+        </div>
+
+        <div class="glass-card" style="padding:22px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:1.25rem;">💡</span>
+            <div>
+              <p style="color:hsl(var(--foreground)); font-size:.9rem; font-weight:500;">Creative Thinking</p>
+              <p style="color:hsl(var(--muted-foreground)); font-size:.78rem; margin-top:2px;">Techniques &amp; Tools for Success · Coursera</p>
+            </div>
+          </div>
+          <span style="font-size:.72rem; color:hsl(var(--muted-foreground)); white-space:nowrap;">Apr 2020</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ CONTACT ══════════════════════════════════════ -->
+<section id="contact" style="background:hsl(var(--background)); padding:100px 24px;">
+  <div style="max-width:640px; margin:0 auto; text-align:center;" class="reveal">
+
+    <p class="section-eyebrow">Contact</p>
+    <h2 class="section-title" style="margin-bottom:16px;">
+      Let's work <em class="not-italic muted-word">together.</em>
+    </h2>
+    <p style="color:hsl(var(--muted-foreground)); font-size:1rem; line-height:1.8; margin-bottom:48px; max-width:520px; margin-left:auto; margin-right:auto;">
+      Open to opportunities in engineering, cost management, and project leadership.
+      Based in Jersey City, NJ — available across the northeastern US and beyond.
+    </p>
+
+    <div style="display:flex; flex-direction:column; gap:14px; align-items:center;">
+      <a href="mailto:hadi.soussi@gmail.com"
+        class="liquid-glass hover-scale"
+        style="border-radius:9999px; padding:18px 52px; font-size:.975rem; color:hsl(var(--foreground)); text-decoration:none; display:inline-block; font-family:var(--font-body);">
+        ✉&nbsp; hadi.soussi@gmail.com
+      </a>
+      <a href="tel:4079243491"
+        class="liquid-glass hover-scale"
+        style="border-radius:9999px; padding:18px 52px; font-size:.975rem; color:hsl(var(--foreground)); text-decoration:none; display:inline-block; font-family:var(--font-body);">
+        📞&nbsp; (407) 924-3491
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
+<footer style="background:hsl(201,100%,8%); padding:32px 24px; text-align:center; border-top:1px solid rgba(255,255,255,0.06);">
+  <p style="font-family:'Instrument Serif',serif; font-size:1.1rem; color:hsl(var(--foreground)); letter-spacing:-0.02em; margin-bottom:6px;">Mohamed Elhadi Soussi</p>
+  <p style="font-size:.78rem; color:hsl(var(--muted-foreground));">Professional Mechanical Engineer &nbsp;·&nbsp; Jersey City, NJ &nbsp;·&nbsp; US Citizen</p>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════ SCRIPTS ══════════════════════════════════════ -->
+<style>
+  @media (min-width: 768px) {
+    #nav-links { display: flex !important; }
+  }
+  @media (max-width: 767px) {
+    #about > div,
+    #education > div { grid-template-columns: 1fr !important; }
+  }
+</style>
+
+<script>
+  // Show nav links on desktop
+  if (window.innerWidth >= 768) {
+    document.getElementById('nav-links').style.display = 'flex';
+  }
+  window.addEventListener('resize', () => {
+    document.getElementById('nav-links').style.display = window.innerWidth >= 768 ? 'flex' : 'none';
+  });
+
+  // Active nav link on scroll
+  const sections  = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'hsl(0,0%,100%)'
+        : 'hsl(240,4%,66%)';
+    });
+  });
+
+  // Scroll-reveal for .reveal elements
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
